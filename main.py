@@ -61,6 +61,17 @@ print(gnb.score(test_vector.toarray(),test_y))
 print("logistic regression")
 print(log_reg.score(test_vector,test_y))
 
+#F1 Score
+
+print("svc: ")
+print(f1_score(test_y,svc.predict(test_vector),labels=['positive','negative'],average=None))
+print("Decision Tree: ")
+print(f1_score(test_y,dc_tree.predict(test_vector),labels=['positive','negative'],average=None))
+print(" naive bayes: ")
+print(f1_score(test_y,gnb.predict(test_vector.toarray()),labels=['positive','negative'],average=None))
+print("logistic regression")
+print(f1_score(test_y,log_reg.predict(test_vector),labels=['positive','negative'],average=None))
+
 
 
 
