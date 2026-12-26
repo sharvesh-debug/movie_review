@@ -7,6 +7,7 @@ from sklearn.tree import DecisionTreeClassifier
 from sklearn.naive_bayes import GaussianNB
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import confusion_matrix
+from sklearn.metrics import classification_report
 
 tfidf=TfidfVectorizer(stop_words='english')
 df=pd.read_csv('IMDB Dataset.csv')
@@ -21,7 +22,6 @@ train_vector=tfidf.transform(train_x)
 
 scv=SVC(kernel='linear')
 svc.fit(train_vector,train_y)
-print(svc.predict(tfidf.transform(["movie was not so nice"])))
 
 
 # using decision tree
@@ -71,6 +71,17 @@ print(" naive bayes: ")
 print(f1_score(test_y,gnb.predict(test_vector.toarray()),labels=['positive','negative'],average=None))
 print("logistic regression")
 print(f1_score(test_y,log_reg.predict(test_vector),labels=['positive','negative'],average=None))
+
+# Classification report
+
+print("svc: ")
+print(classification_report(test_y,svc.predict(test_vector),labels=['positive','negative']))
+print("Decision Tree: ")
+print(classification_report(test_y,dc_tree.predict(test_vector),labels=['positive','negative']))
+print(" naive bayes: ")
+print(classification_report(test_y,gnb.predict(test_vector.toarray()),labels=['positive','negative']))
+print("logistic regression")
+print(classification_report(test_y,log_reg.predict(test_vector),labels=['positive','negative']))
 
 
 
