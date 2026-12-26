@@ -40,6 +40,7 @@ log_reg=LogisticRegression()
 log_reg.fit(train_vector,train_y)
 
 #confusion matrix 
+
 print("svc: ")
 print(confusion_matrix(test_y,svc.predict(test_vector),labels=['positive','negative']))
 print("Decision Tree: ")
@@ -48,6 +49,18 @@ print(" naive bayes: ")
 print(confusion_matrix(test_y,gnb.predict(test_vector.toarray()),labels=['positive','negative']))
 print("logistic regression")
 print(confusion_matrix(test_y,log_reg.predict(test_vector),labels=['positive','negative']))
+
+#accuracy
+
+print("svc: ")
+print(svc.score(test_vector,test_y))
+print("Decision Tree: ")
+print(dc_tree.score(test_vector,test_y))
+print(" naive bayes: ")
+print(gnb.score(test_vector.toarray(),test_y))
+print("logistic regression")
+print(log_reg.score(test_vector,test_y))
+
 
 
 
