@@ -41,13 +41,13 @@ log_reg.fit(train_vector,train_y)
 
 #confusion matrix 
 print("svc: ")
-print(confusion_matrix(text_y,svc.predict(vector_test_x)))
+print(confusion_matrix(test_y,svc.predict(test_vector)))
 print("Decision Tree: ")
-print(confusion_matrix(text_y,dc_tree.predict(vector_test_x)))
+print(confusion_matrix(test_y,dc_tree.predict(test_vector)))
 print(" naive bayes: ")
-print(confusion_matrix(text_y,gnb.predict(vector_test_x.toarray())))
+print(confusion_matrix(test_y,gnb.predict(test_vector.toarray())))
 print("logistic regression")
-print(confusion_matrix(text_y,log_reg.predict(vector_test_x)))
+print(confusion_matrix(test_y,log_reg.predict(test_vector)))
 
 
 
